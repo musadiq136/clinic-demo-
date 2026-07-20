@@ -75,6 +75,23 @@
             padding: 0;
             box-sizing: border-box;
             cursor: none !important; /* Hide default cursor for custom one */
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: var(--luxury);
         }
 
         html.lenis-smooth { scroll-behavior: auto; }
@@ -123,21 +140,29 @@
             transition: none !important;
         }
 
+        /* Prevents Flash of Unstyled Content / Jitter before GSAP runs */
+        .fade-up {
+            opacity: 0;
+        }
+
         .container {
             max-width: 1440px;
             margin: 0 auto;
             padding: 0 5%;
         }
 
-        section { padding: 8rem 0; position: relative; z-index: 10; }
+        section { padding: 6rem 0; position: relative; z-index: 10; }
+        
+        /* Specific overrides to keep services and booking sections visible on screen */
+        #services, #book { padding: 4rem 0; }
 
         .section-header {
             text-align: center;
-            margin-bottom: 5rem;
+            margin-bottom: 4rem;
         }
 
         .section-header h2 {
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             margin-bottom: 1rem;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text;
@@ -185,7 +210,6 @@
             border-radius: 50%;
             z-index: 9999;
             pointer-events: none;
-            /* transform base remains here, dynamically updated in JS with same offsets */
         }
 
         .cursor-dot {
@@ -231,7 +255,7 @@
         }
 
         .btn-primary:hover::before { opacity: 1; }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(11, 94, 215, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(11, 94, 215, 0.3); color: #fff; }
 
         .btn-outline {
             background: transparent;
@@ -323,7 +347,7 @@
            HERO SECTION
            ========================================================================== */
         .hero {
-            min-height: 100vh;
+            min-height: 90vh;
             display: flex;
             align-items: center;
             padding-top: 6rem;
@@ -340,7 +364,7 @@
         }
 
         .hero-content h1 {
-            font-size: 4.5rem;
+            font-size: clamp(2.5rem, 4vw, 4.5rem);
             font-weight: 600;
             margin-bottom: 1.5rem;
             background: linear-gradient(135deg, var(--primary), #1a365d);
@@ -349,7 +373,7 @@
         }
 
         .hero-content p {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             margin-bottom: 2.5rem;
             max-width: 500px;
         }
@@ -386,10 +410,10 @@
         /* Three.js Canvas Container */
         .canvas-container {
             width: 100%;
-            height: 600px;
+            height: 550px;
             position: relative;
             border-radius: 40px;
-            background: radial-gradient(circle at center, rgba(86, 204, 242, 0.05) 0%, transparent 70%);
+            background: radial-gradient(circle at center, rgba(86, 204, 242, 0.08) 0%, transparent 70%);
         }
 
         canvas {
@@ -411,7 +435,7 @@
 
         .about-image {
             position: relative;
-            height: 600px;
+            height: 500px;
             border-radius: 30px;
             overflow: hidden;
             display: flex;
@@ -442,14 +466,14 @@
             z-index: -1;
         }
 
-        .about-content h2 { font-size: 3rem; margin-bottom: 1.5rem; }
-        .about-content p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .about-content h2 { font-size: 2.8rem; margin-bottom: 1.5rem; }
+        .about-content p { margin-bottom: 1.5rem; font-size: 1.05rem; }
 
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2rem;
-            margin-top: 3rem;
+            margin-top: 2.5rem;
         }
 
         .stat-card {
@@ -458,14 +482,14 @@
         }
 
         .stat-number {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-family: 'Playfair Display', serif;
             color: var(--luxury);
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
 
-        .stat-label { font-size: 0.95rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-label { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
 
         /* ==========================================================================
            SERVICES SECTION
@@ -473,11 +497,11 @@
         .services-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            gap: 1.5rem; /* Reduced to fit better */
         }
 
         .service-card {
-            padding: 3rem 2rem;
+            padding: 1.5rem 1.5rem; /* Reduced to fit better */
             transition: var(--transition);
             transform-style: preserve-3d;
             position: relative;
@@ -497,15 +521,15 @@
         .service-card:hover { transform: translateY(-10px); border-color: rgba(212, 175, 55, 0.3); }
 
         .service-icon {
-            width: 70px; height: 70px;
+            width: 50px; height: 50px; /* Reduced to fit better */
             background: rgba(11, 94, 215, 0.05);
-            border-radius: 20px;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            font-size: 1.4rem; /* Reduced */
             color: var(--secondary);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem; /* Reduced */
             transition: var(--transition);
         }
 
@@ -515,7 +539,8 @@
             transform: scale(1.1) rotateY(10deg);
         }
 
-        .service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .service-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; } /* Reduced */
+        .service-card p { font-size: 0.9rem; line-height: 1.5; } /* Made slightly more compact */
 
         /* ==========================================================================
            BENTO GRID (WHY CHOOSE US)
@@ -523,12 +548,12 @@
         .bento-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: repeat(2, 250px);
+            grid-template-rows: repeat(2, 220px);
             gap: 1.5rem;
         }
 
         .bento-item {
-            padding: 2.5rem;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -538,12 +563,12 @@
         }
 
         .bento-item:hover { transform: scale(1.02); }
-        .bento-item i { font-size: 2.5rem; color: var(--luxury); margin-bottom: 1rem; }
-        .bento-item h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .bento-item i { font-size: 2.2rem; color: var(--luxury); margin-bottom: 1rem; }
+        .bento-item h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
 
         .bento-1 { grid-column: span 2; grid-row: span 2; background: var(--primary); color: white; }
         .bento-1 h3, .bento-1 p { color: white; }
-        .bento-1 h3 { font-size: 2.5rem; }
+        .bento-1 h3 { font-size: 2.2rem; }
         .bento-2 { grid-column: span 2; }
         .bento-3 { grid-column: span 1; }
         .bento-4 { grid-column: span 1; }
@@ -555,7 +580,7 @@
             display: flex;
             justify-content: space-between;
             position: relative;
-            margin-top: 4rem;
+            margin-top: 3rem;
         }
 
         .process-container::before {
@@ -615,14 +640,14 @@
         }
 
         .doctor-img-placeholder {
-            width: 200px; height: 200px;
+            width: 180px; height: 180px;
             border-radius: 50%;
             margin: 0 auto 1.5rem;
             background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
+            font-size: 3.5rem;
             color: #94a3b8;
             border: 5px solid white;
             box-shadow: 0 15px 30px rgba(0,0,0,0.1);
@@ -630,11 +655,11 @@
         }
 
         .doctor-card:hover .doctor-img-placeholder { transform: scale(1.05); border-color: var(--luxury); }
-        .doctor-card h3 { font-size: 1.5rem; margin-bottom: 0.25rem; }
-        .doctor-role { color: var(--secondary); font-weight: 500; margin-bottom: 1rem; }
+        .doctor-card h3 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+        .doctor-role { color: var(--secondary); font-weight: 500; margin-bottom: 1rem; font-size: 0.95rem; }
 
         /* ==========================================================================
-           TESTIMONIALS (MARQUEE)
+           TESTIMONIALS (MARQUEE - FULLY RESPONSIVE)
            ========================================================================== */
         .marquee-container {
             width: 100vw;
@@ -649,26 +674,26 @@
 
         .marquee-track {
             display: flex;
-            width: calc(400px * 10); /* Adjust based on card width and count */
-            animation: marquee 30s linear infinite;
+            width: max-content; /* Automatically calculates track size based on children */
+            animation: marquee 40s linear infinite;
         }
 
         .marquee-track:hover { animation-play-state: paused; }
 
         @keyframes marquee {
             0% { transform: translateX(0); }
-            100% { transform: translateX(calc(-400px * 5)); }
+            100% { transform: translateX(-50%); } /* Shifts exactly half the track for a seamless infinite loop */
         }
 
         .testimonial-card {
             width: 360px;
-            margin: 0 20px;
+            margin: 0 1rem;
             padding: 2.5rem;
             flex-shrink: 0;
         }
 
         .stars { color: var(--luxury); margin-bottom: 1rem; font-size: 0.9rem; }
-        .testimonial-text { font-style: italic; margin-bottom: 1.5rem; }
+        .testimonial-text { font-style: italic; margin-bottom: 1.5rem; font-size: 0.95rem; }
         .patient-name { font-weight: 600; color: var(--primary); }
 
         /* ==========================================================================
@@ -692,7 +717,7 @@
             align-items: center;
             cursor: pointer;
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: var(--primary);
         }
 
@@ -716,8 +741,9 @@
            ========================================================================== */
         .booking-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem; /* Reduced from 4rem */
+            align-items: center;
         }
 
         .location-details {
@@ -726,16 +752,16 @@
             height: 100%;
         }
 
-        .form-group { margin-bottom: 1.5rem; position: relative; }
+        .form-group { margin-bottom: 1rem; position: relative; } /* Reduced from 1.5rem */
         
         .form-control {
             width: 100%;
-            padding: 1.2rem 1.5rem;
-            background: rgba(255,255,255,0.5);
+            padding: 0.75rem 1rem; /* Reduced to make form more compact */
+            background: rgba(255,255,255,0.6);
             border: 1px solid rgba(7, 30, 61, 0.1);
             border-radius: 12px;
             font-family: 'Inter', sans-serif;
-            font-size: 1rem;
+            font-size: 0.9rem; /* Reduced from 0.95rem */
             transition: var(--transition);
             outline: none;
         }
@@ -746,12 +772,12 @@
             box-shadow: 0 0 0 4px rgba(11, 94, 215, 0.1);
         }
 
-        textarea.form-control { resize: vertical; min-height: 120px; }
+        textarea.form-control { resize: vertical; min-height: 80px; } /* Reduced from 120px */
 
         .map-container {
             width: 100%;
             flex: 1;
-            min-height: 300px;
+            min-height: 250px; /* Reduced from 300px */
             border-radius: 24px;
             overflow: hidden;
         }
@@ -764,7 +790,7 @@
         footer {
             background: #041224; /* Darker luxury theme */
             color: #e2e8f0;
-            padding: 6rem 0 2rem;
+            padding: 5rem 0 2rem;
             position: relative;
             overflow: hidden;
         }
@@ -780,11 +806,11 @@
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1.5fr;
             gap: 4rem;
-            margin-bottom: 4rem;
+            margin-bottom: 3rem;
         }
 
-        .footer-logo { color: #fff; font-size: 1.8rem; margin-bottom: 1.5rem; }
-        .footer-desc { margin-bottom: 2rem; color: #94a3b8; }
+        .footer-logo { color: #fff; font-size: 1.6rem; margin-bottom: 1.5rem; }
+        .footer-desc { margin-bottom: 2rem; color: #94a3b8; font-size: 0.95rem; }
         
         .social-icons { display: flex; gap: 1rem; }
         .social-icons a {
@@ -798,16 +824,16 @@
 
         .footer-heading {
             font-family: 'Playfair Display', serif;
-            font-size: 1.25rem; color: #fff; margin-bottom: 1.5rem;
+            font-size: 1.2rem; color: #fff; margin-bottom: 1.5rem;
         }
 
         .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links li { margin-bottom: 0.75rem; font-size: 0.95rem; }
         .footer-links a { color: #94a3b8; transition: var(--transition); }
         .footer-links a:hover { color: var(--luxury); padding-left: 5px; }
 
         .contact-info li {
-            display: flex; gap: 1rem; margin-bottom: 1rem; color: #94a3b8;
+            display: flex; gap: 1rem; margin-bottom: 1rem; color: #94a3b8; font-size: 0.95rem;
         }
         .contact-info i { color: var(--luxury); margin-top: 5px; }
 
@@ -815,15 +841,14 @@
             text-align: center;
             padding-top: 2rem;
             border-top: 1px solid rgba(255,255,255,0.05);
-            color: #64748b; font-size: 0.9rem;
+            color: #64748b; font-size: 0.85rem;
         }
 
         /* ==========================================================================
-           PREMIUM RESPONSIVE DESIGN
+           PREMIUM RESPONSIVE DESIGN (MASSIVELY IMPROVED MEDIA QUERIES)
            ========================================================================== */
         @media (max-width: 1200px) {
-            .hero-content h1 { font-size: 3.8rem; }
-            section { padding: 6rem 0; }
+            section { padding: 5rem 0; }
             .about-grid, .booking-grid { gap: 3rem; }
             .services-grid { grid-template-columns: repeat(2, 1fr); }
             .bento-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; }
@@ -833,17 +858,18 @@
         }
 
         @media (max-width: 1024px) {
-            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
-            .hero { padding-top: 8rem; min-height: auto; }
-            .hero-content h1 { font-size: 3.5rem; margin: 0 auto 1.5rem; }
-            .hero-content p { margin: 0 auto 2.5rem; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; }
+            .hero { padding-top: 7rem; min-height: auto; }
+            .hero-content h1 { margin: 0 auto 1.2rem; }
+            .hero-content p { margin: 0 auto 2rem; }
             .hero-btns, .trust-badges { justify-content: center; flex-wrap: wrap; }
+            .canvas-container { height: 450px; }
             
             .about-grid { grid-template-columns: 1fr; }
             .about-image { height: 400px; order: -1; }
             
             .doctors-grid { grid-template-columns: repeat(2, 1fr); }
-            .booking-grid { grid-template-columns: 1fr; }
+            .booking-grid { grid-template-columns: 1fr; gap: 3rem; }
             
             .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
         }
@@ -859,35 +885,57 @@
                 gap: 2rem;
             }
             .nav-links.active { right: 0; }
-            .nav-links a { font-size: 1.5rem; }
+            .nav-links a { font-size: 1.25rem; }
             .hamburger { display: flex; }
             
-            .section-header h2 { font-size: 2.8rem; }
-            .services-grid, .doctors-grid { grid-template-columns: 1fr; }
+            section { padding: 4rem 0; }
+            .section-header { margin-bottom: 3rem; }
+            .section-header h2 { font-size: 2.5rem; }
+            .canvas-container { height: 350px; }
             
-            .process-container { flex-direction: column; gap: 3rem; }
+            .services-grid, .doctors-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            
+            .process-container { flex-direction: column; gap: 2.5rem; margin-top: 2rem; }
             .process-container::before {
                 width: 2px; height: 100%; top: 0; left: 50%; transform: translateX(-50%);
             }
+            .process-step { padding: 0; }
             
-            .bento-grid { grid-template-columns: 1fr; }
+            .bento-grid { grid-template-columns: 1fr; gap: 1rem; }
             .bento-1, .bento-2, .bento-3, .bento-4 { grid-column: span 1; }
-            .bento-item { padding: 2rem; }
             
             .booking-form { padding: 2rem !important; }
             
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; }
             .social-icons { justify-content: center; }
             .contact-info li { justify-content: center; }
         }
 
         @media (max-width: 480px) {
-            .hero-content h1 { font-size: 2.5rem; }
-            section { padding: 4rem 0; }
-            .section-header h2 { font-size: 2.2rem; }
+            section { padding: 3.5rem 0; }
+            .section-header h2 { font-size: 2rem; }
+            .hero { padding-top: 6rem; }
+            .hero-btns { flex-direction: column; gap: 1rem; }
+            .hero-btns .btn { width: 100%; }
+            .trust-badges { gap: 1rem; }
+            .badge { font-size: 0.8rem; }
+            
             .about-image { height: 300px; }
-            .stat-number { font-size: 2.5rem; }
-            .canvas-container { height: 400px; }
+            .about-content h2 { font-size: 2.2rem; }
+            .stat-number { font-size: 2.2rem; }
+            .stat-card { padding: 1.5rem; }
+            
+            .service-card { padding: 1.8rem 1.5rem; }
+            .bento-item { padding: 1.8rem; }
+            .bento-1 h3 { font-size: 1.8rem; }
+            
+            .testimonial-card { width: 300px; padding: 2rem; margin: 0 10px; }
+            .doctor-img-placeholder { width: 150px; height: 150px; }
+            
+            .booking-form { padding: 1.5rem !important; }
+            .booking-form h2 { font-size: 1.8rem !important; }
+            
+            .map-container { min-height: 250px; }
         }
     </style>
 </head>
@@ -1120,7 +1168,7 @@
         </div>
     </section>
 
-    <section id="testimonials" style="padding-bottom: 4rem;">
+    <section id="testimonials" style="padding-bottom: 2rem;">
         <div class="section-header fade-up">
             <h2>Patient Stories</h2>
             <p>Don't just take our word for it. Hear from those whose smiles we've transformed.</p>
@@ -1128,6 +1176,7 @@
         
         <div class="marquee-container fade-up">
             <div class="marquee-track">
+                <!-- Group 1 -->
                 <div class="testimonial-card glass">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p class="testimonial-text">"Absolutely world-class experience. The clinic feels like a 5-star hotel and the doctors are incredibly skilled. My smile has never looked better."</p>
@@ -1153,6 +1202,7 @@
                     <p class="testimonial-text">"A true luxury dental clinic. The attention to detail is evident in everything they do. Highly recommended."</p>
                     <div class="patient-name">— Zara H.</div>
                 </div>
+                <!-- Group 2 (Exact Duplicate for Seamless Loop) -->
                 <div class="testimonial-card glass">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p class="testimonial-text">"Absolutely world-class experience. The clinic feels like a 5-star hotel and the doctors are incredibly skilled. My smile has never looked better."</p>
@@ -1214,9 +1264,9 @@
         <div class="container">
             <div class="booking-grid">
                 
-                <div class="booking-form glass fade-up" style="padding: 3rem;">
-                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Book a Consultation</h2>
-                    <p style="margin-bottom: 2rem;">Take the first step towards your perfect smile.</p>
+                <div class="booking-form glass fade-up" style="padding: 2rem;">
+                    <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Book a Consultation</h2>
+                    <p style="margin-bottom: 1.5rem;">Take the first step towards your perfect smile.</p>
                     
                     <form onsubmit="event.preventDefault(); alert('Appointment Request Submitted Successfully!');">
                         <div class="form-group">
@@ -1240,6 +1290,14 @@
                                     <option>06:00 PM - 11:00 PM</option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control">
+                                <option value="" disabled selected>Select Doctor (Optional)</option>
+                                <option>Dr. Specialist One - Lead Cosmetic Dentist</option>
+                                <option>Dr. Specialist Two - Orthodontist & Aesthetics</option>
+                                <option>Dr. Specialist Three - Implantologist</option>
+                            </select>
                         </div>
                         <div class="form-group">
                             <textarea class="form-control" placeholder="How can we help you?"></textarea>
@@ -1346,7 +1404,7 @@
             // 1. Lenis Smooth Scroll Initialization
             const lenis = new Lenis({
                 duration: 1.2,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Apple-like easing
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
                 direction: 'vertical',
                 gestureDirection: 'vertical',
                 smooth: true,
@@ -1356,13 +1414,10 @@
                 infinite: false,
             });
 
-            function raf(time) {
-                lenis.raf(time);
-                requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
+            // Bug fix: Removed the duplicate requestAnimationFrame loop that was causing severe UI flickering during scroll.
+            // GSAP ticker handles it below natively.
 
-            // Connect Lenis to GSAP ScrollTrigger
+            // Connect Lenis to GSAP ScrollTrigger safely
             lenis.on('scroll', ScrollTrigger.update);
             gsap.ticker.add((time)=>{ lenis.raf(time * 1000) });
             gsap.ticker.lagSmoothing(0);
@@ -1445,7 +1500,6 @@
             const faqs = document.querySelectorAll('.faq-item');
             faqs.forEach(faq => {
                 faq.querySelector('.faq-question').addEventListener('click', () => {
-                    // Close others
                     faqs.forEach(f => {
                         if (f !== faq) f.classList.remove('active');
                     });
@@ -1454,22 +1508,22 @@
             });
 
 
-            // 6. GSAP Scroll Animations (FIXED GSAP LAG & GLITCH)
+            // 6. GSAP Scroll Animations (WITH FLICKER PREVENTION FIX)
             gsap.registerPlugin(ScrollTrigger);
             
             const fadeUps = gsap.utils.toArray('.fade-up');
             fadeUps.forEach(elem => {
-                // Keep inline transition-delay stagger logic but feed it to GSAP directly
                 let delayTime = 0;
                 if(elem.style.transitionDelay) {
                     delayTime = parseFloat(elem.style.transitionDelay);
-                    elem.style.transitionDelay = ''; // Clear inline CSS delay so it doesn't fight GSAP
+                    elem.style.transitionDelay = ''; 
                 }
 
+                // Swapped basic opacity mapping to GSAP autoAlpha to prevent initial render jitter
                 gsap.fromTo(elem, 
-                    { y: 50, opacity: 0 },
+                    { y: 50, autoAlpha: 0 },
                     { 
-                        y: 0, opacity: 1, 
+                        y: 0, autoAlpha: 1, 
                         duration: 0.8, 
                         delay: delayTime,
                         ease: 'power3.out',
@@ -1477,13 +1531,13 @@
                             trigger: elem,
                             start: 'top 85%',
                             toggleActions: 'play none none reverse',
-                            fastScrollEnd: true, // Prevents glitching on rapid scrolls
+                            fastScrollEnd: true, 
                             onEnter: () => elem.classList.add('is-animating'),
                             onLeaveBack: () => elem.classList.add('is-animating')
                         },
                         onComplete: () => {
                             elem.classList.remove('is-animating');
-                            gsap.set(elem, { clearProps: 'transform' }); // Wipe GSAP transform so CSS hovers work perfectly again
+                            gsap.set(elem, { clearProps: 'transform' }); 
                         },
                         onReverseComplete: () => {
                             elem.classList.remove('is-animating');
@@ -1493,16 +1547,14 @@
             });
 
 
-            // 7. Advanced Three.js Experience (Crystal Tooth / Medical Visual)
+            // 7. Advanced Three.js Experience (UPDATED: High-Contrast / Bold Visibility)
             initThreeJS();
 
             function initThreeJS() {
                 const canvas = document.querySelector('#webgl-canvas');
                 const container = document.querySelector('.canvas-container');
                 
-                // Scene setup
                 const scene = new THREE.Scene();
-                // We want transparent background to blend with HTML
                 
                 const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
                 camera.position.z = 8;
@@ -1519,33 +1571,32 @@
                 renderer.outputEncoding = THREE.sRGBEncoding;
                 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-                // Lighting (Volumetric/Aurora feel)
-                const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+                // Lighting Enhanced to make the model pop out significantly more
+                const ambientLight = new THREE.AmbientLight(0xffffff, 1.2); // Boosted ambient 
                 scene.add(ambientLight);
 
-                const blueLight = new THREE.PointLight(0x56CCF2, 5, 20);
+                const blueLight = new THREE.PointLight(0x56CCF2, 10, 30); // Boosted blue intensity
                 blueLight.position.set(-2, 2, 2);
                 scene.add(blueLight);
 
-                const goldLight = new THREE.PointLight(0xD4AF37, 3, 20);
+                const goldLight = new THREE.PointLight(0xD4AF37, 8, 30); // Boosted gold intensity
                 goldLight.position.set(2, -2, 2);
                 scene.add(goldLight);
 
-                const topLight = new THREE.DirectionalLight(0xffffff, 2);
+                const topLight = new THREE.DirectionalLight(0xffffff, 3); // Strong top light for reflections
                 topLight.position.set(0, 5, 5);
                 scene.add(topLight);
 
-                // Create Stylized Crystal "Tooth"
                 const toothGroup = new THREE.Group();
 
-                // High-end PBR Glass Material
+                // High-end PBR Glass Material - Added metalness/IOR to stop it from blending in
                 const glassMaterial = new THREE.MeshPhysicalMaterial({
                     color: 0xffffff,
-                    metalness: 0.1,
+                    metalness: 0.35, // Gives it a more solid, jewel-like frame
                     roughness: 0.05,
-                    transmission: 0.95, // glass effect
-                    thickness: 1.5,
-                    ior: 1.5,
+                    transmission: 0.85, 
+                    thickness: 2.5, // Increased thickness
+                    ior: 2.2, // Changed IOR to diamond-like reflection
                     opacity: 1,
                     transparent: true,
                     side: THREE.DoubleSide,
@@ -1553,20 +1604,17 @@
                     clearcoatRoughness: 0.1,
                 });
 
-                // Inner glowing core
+                // Inner glowing core - Switched from pale transparent to a rich, solid brand blue
                 const coreMaterial = new THREE.MeshBasicMaterial({
-                    color: 0x56CCF2,
+                    color: 0x0B5ED7, // Vibrant primary/secondary blue
                     transparent: true,
-                    opacity: 0.3
+                    opacity: 0.9 // Highly visible now
                 });
 
-                // Shape construction (Abstract faceted jewel representing a tooth)
-                // Using an Icosahedron stretched on Y axis creates a beautiful crystal
                 const geometry = new THREE.IcosahedronGeometry(1.5, 2);
                 const pos = geometry.attributes.position;
                 for (let i = 0; i < pos.count; i++) {
                     let y = pos.getY(i);
-                    // Elongate top and bottom to look root/crown like
                     if (y < 0) {
                         pos.setY(i, y * 1.5);
                         pos.setX(i, pos.getX(i) * 0.8);
@@ -1584,13 +1632,11 @@
                 toothGroup.add(coreMesh);
                 scene.add(toothGroup);
 
-                // Particles (Medical Halo)
                 const particlesGeometry = new THREE.BufferGeometry();
                 const particlesCount = 200;
                 const posArray = new Float32Array(particlesCount * 3);
                 
                 for(let i=0; i < particlesCount * 3; i+=3) {
-                    // Orbiting ring logic
                     const radius = 2.5 + Math.random();
                     const theta = Math.random() * Math.PI * 2;
                     const y = (Math.random() - 0.5) * 4;
@@ -1603,16 +1649,15 @@
                 particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
                 const particlesMaterial = new THREE.PointsMaterial({
                     size: 0.02,
-                    color: 0x56CCF2,
+                    color: 0x0B5ED7, // Switched particles to match deeper blue
                     transparent: true,
-                    opacity: 0.6,
+                    opacity: 0.8,
                     blending: THREE.AdditiveBlending
                 });
                 
                 const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
                 scene.add(particlesMesh);
 
-                // Animation Variables
                 let mouseX = 0;
                 let mouseY = 0;
                 let targetX = 0;
@@ -1620,35 +1665,28 @@
                 const windowHalfX = window.innerWidth / 2;
                 const windowHalfY = window.innerHeight / 2;
 
-                // Mouse interaction
                 document.addEventListener('mousemove', (event) => {
                     mouseX = (event.clientX - windowHalfX);
                     mouseY = (event.clientY - windowHalfY);
                 });
 
-                // Clock for smooth animation
                 const clock = new THREE.Clock();
 
-                // Render Loop
                 function animateThree() {
                     requestAnimationFrame(animateThree);
                     
                     const elapsedTime = clock.getElapsedTime();
 
-                    // Smooth rotation inertia
                     targetX = mouseX * 0.001;
                     targetY = mouseY * 0.001;
 
                     toothGroup.rotation.y += 0.005 + (targetX - toothGroup.rotation.y) * 0.05;
                     toothGroup.rotation.x += (targetY - toothGroup.rotation.x) * 0.05;
                     
-                    // Floating effect
                     toothGroup.position.y = Math.sin(elapsedTime * 0.5) * 0.2;
 
-                    // Particle rotation
                     particlesMesh.rotation.y = elapsedTime * 0.1;
                     
-                    // Dynamic lighting shift
                     blueLight.position.x = Math.sin(elapsedTime) * 3;
                     blueLight.position.z = Math.cos(elapsedTime) * 3;
 
@@ -1657,7 +1695,6 @@
                 
                 animateThree();
 
-                // Handle Resize efficiently
                 let resizeTimeout;
                 window.addEventListener('resize', () => {
                     clearTimeout(resizeTimeout);
